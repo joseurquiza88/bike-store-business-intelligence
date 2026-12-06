@@ -83,18 +83,14 @@ El desarrollo del proyecto comprendió distintas etapas, desde la exploración d
 
 -  Exploración y comprensión de los datos: Se realizó una revisión inicial de los nueve archivos para comprender su estructura y contenido.
 -  Limpieza y transformación: Se utilizó Power Query para preparar los datos antes de incorporarlos al modelo.
-- Validación de integridad referencial: Se realizaron validaciones mediante **Left Anti Join** en Power Query para identificar registros sin correspondencia entre tablas relacionadas.
+-  Validación de integridad referencial: Se realizaron validaciones mediante **Left Anti Join** en Power Query para identificar registros sin correspondencia entre tablas relacionadas.
 -  Modelado de datos: Se diseñó un modelo dimensional basado en un **Esquema en Estrella (Star Schema)**. Se organizó en dos tablas de hechos y cinco dimensiones.
-**Modelo de datos:**
-
-![Modelo de datos](img/data-model.png)
-
-- Desarrollo de medidas DAX: Se desarrollaron 27 medidas DAX para calcular indicadores y responder las preguntas de negocio.
+-  Desarrollo de medidas DAX: Se desarrollaron 27 medidas DAX para calcular indicadores y responder las preguntas de negocio.
 
 ## 6. Dashboard desarrollado: 
 
 Se desarrolló un dashboard interactivo en Power BI compuesto por seis páginas, cada una orientada a una dimensión específica del desempeño comercial y operativo.
-![Modelo de datos](img/data-model.png)
+[Ver dashboard de Power BI](Dashboard/Bike_Store.pbix)
 
 ## 7. Principales hallazgos
 
@@ -201,22 +197,35 @@ El repositorio está organizado de la siguiente manera:
 bike-store-business-intelligence/
 │
 ├── Data/
-│   ├── raw/
-│   └── README.md
+│   ├── brands.csv
+│   ├── categories.csv
+│   ├── customers.csv
+│   ├── order_items.csv
+│   ├── orders.csv
+│   ├── products.csv
+│   ├── staffs.csv
+│   ├── stocks.csv
+│   └── stores.csv
 │
 ├── Dashboard/
-│   └── [Archivos del proyecto Power BI]
+│   └── [BikeStores.pbip]
 │
 ├── img/
-│   ├── 
-│   ├── 
-│   └── 
+│   ├── Resumen Ejecutivo png
+│   ├── Inventario.png
+│   ├── PedidosyEnvios.png
+│   ├── ProductosyCategorias
+│   ├── Clientes png
+│   └── TiendasyVendedores
 │
 ├── informe/
+│   ├── Proyecto_BikeStores.pptx
 │   └── Informe-Final.pdf
 │
-├── presentacion/
-│   └── Presentacion-Final.pdf
+├── Documentacion/
+│   ├── Diccionario_de_Datos.md
+│   ├── Fuente.md
+│   └── Medidas_DAX.md
 │
 ├── README.md
 └── .gitignore
