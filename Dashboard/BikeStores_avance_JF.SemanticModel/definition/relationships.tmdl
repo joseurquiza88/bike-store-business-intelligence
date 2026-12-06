@@ -1,0 +1,33 @@
+relationship 2012691d-b99d-4012-a0e4-5667b0bbe152
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Ventas.shipped_date
+	toColumn: LocalDateTable_ece53700-01e4-4b3f-b4cc-db53e65160ef.Date
+
+relationship AutoDetected_5781d1fe-3d63-4f4e-9335-7e0bc10ed36e
+	fromColumn: Ventas.customer_id
+	toColumn: DimCliente.customer_id
+
+relationship AutoDetected_92c5d658-76ec-48b5-91dc-5428d174016a
+	fromColumn: Ventas.staff_id
+	toColumn: DimVendedor.staff_id
+
+relationship AutoDetected_36cc0676-e5c2-46bc-9c3e-34d77d861959
+	fromColumn: Inventario.store_id
+	toColumn: DimTienda.store_id
+
+relationship AutoDetected_e48c3f63-bedf-4196-b0d4-09709f7ab8f0
+	fromColumn: Ventas.store_id
+	toColumn: DimTienda.store_id
+
+relationship AutoDetected_f9b5a474-439a-438c-968d-2e4a2f9e5a0c
+	fromColumn: Inventario.product_id
+	toColumn: DimProducto.product_id
+
+relationship AutoDetected_03c049ff-aa54-4407-95a3-b2d12a57bc03
+	fromColumn: Ventas.product_id
+	toColumn: DimProducto.product_id
+
+relationship c2d6db2b-65ce-d373-7891-a7f2cf893e49
+	fromColumn: Ventas.order_date
+	toColumn: DimCalendario.Date
+

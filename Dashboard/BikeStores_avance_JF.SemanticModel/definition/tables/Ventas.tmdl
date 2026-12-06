@@ -1,0 +1,242 @@
+table Ventas
+	lineageTag: 32cb5aaa-49e7-4ff0-aea2-eec8bd7166fb
+
+	column order_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ec7d7a76-b61a-44a3-9913-914771e16ca5
+		summarizeBy: sum
+		sourceColumn: order_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column item_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 50ff77b2-75e8-441a-a977-cc04ae6f1e79
+		summarizeBy: sum
+		sourceColumn: item_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: afd801a3-ca91-4e24-881e-e767f0da708b
+		summarizeBy: none
+		sourceColumn: product_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 74a33035-f3da-4c4e-982d-a23cbb7d5922
+		summarizeBy: sum
+		sourceColumn: quantity
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column list_price
+		dataType: double
+		lineageTag: 0c5d4600-c9af-433d-bbac-027e1d2fac69
+		summarizeBy: sum
+		sourceColumn: list_price
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column discount
+		dataType: double
+		lineageTag: 52635527-42c9-42ec-b4ee-24caafc3c2f6
+		summarizeBy: sum
+		sourceColumn: discount
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Ingreso Línea'
+		dataType: double
+		lineageTag: f78d82b0-18fd-4d29-9a26-06b9e5d41468
+		summarizeBy: sum
+		sourceColumn: Ingreso Línea
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Monto Bruto'
+		dataType: double
+		lineageTag: 47b51814-2294-4ee5-8326-1a6ef37ccb00
+		summarizeBy: sum
+		sourceColumn: Monto Bruto
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Rango Descuento'
+		dataType: string
+		lineageTag: a89d84e3-e128-4ff6-b353-6320c7ff637e
+		summarizeBy: none
+		sourceColumn: Rango Descuento
+		sortByColumn: discount
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 60891da5-7e5c-4dc4-bc0c-fc628403c2a3
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_status
+		dataType: int64
+		formatString: 0
+		lineageTag: d59efc51-8b29-44f6-a688-fa72eb156027
+		summarizeBy: sum
+		sourceColumn: order_status
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column order_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 79064e58-e277-45d4-bdf2-bb2bd9ccc20d
+		summarizeBy: none
+		sourceColumn: order_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column shipped_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 3a0fd1f6-1de4-418d-a4a2-2f1694179599
+		summarizeBy: none
+		sourceColumn: shipped_date
+
+		variation Variation
+			isDefault
+			relationship: 2012691d-b99d-4012-a0e4-5667b0bbe152
+			defaultHierarchy: LocalDateTable_ece53700-01e4-4b3f-b4cc-db53e65160ef.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column store_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0fcdbf36-69d7-458f-bcdc-a04db532aa78
+		summarizeBy: none
+		sourceColumn: store_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column staff_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: fddcc28b-ac4b-420b-8ef9-cefddbbcf059
+		summarizeBy: none
+		sourceColumn: staff_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Estado Pedido'
+		dataType: string
+		lineageTag: 6583747c-9193-4182-a66f-ef15efc51113
+		summarizeBy: none
+		sourceColumn: Estado Pedido
+		sortByColumn: 'Orden Estado'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Días de Envío'
+		dataType: int64
+		formatString: 0
+		lineageTag: c5b61d4f-79a7-417e-a454-060deb0e61e5
+		summarizeBy: sum
+		sourceColumn: Días de Envío
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Entrega Tardía'
+		dataType: int64
+		formatString: 0
+		lineageTag: e703e7c5-715f-441d-8a5f-035fc04924ea
+		summarizeBy: sum
+		sourceColumn: Entrega Tardía
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Orden Estado' =
+			
+			SWITCH(
+			    Ventas[order_status],
+			    1, 1,
+			    2, 2,
+			    4, 3,
+			    3, 4
+			)
+		isHidden
+		formatString: 0
+		lineageTag: a12e3906-86c3-475d-91f1-bad1331165be
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Ventas = m
+		mode: import
+		source =
+				let
+				  Origen = order_items,
+				  #"Consultas combinadas" = Table.NestedJoin(Origen, {"order_id"}, orders, {"order_id"}, "orders", JoinKind.Inner),
+				  #"orders expandido" = Table.ExpandTableColumn(#"Consultas combinadas", "orders", {"customer_id", "order_status", "order_date", "shipped_date", "store_id", "staff_id", "Estado Pedido", "Días de Envío", "Entrega Tardía"}, {"customer_id", "order_status", "order_date", "shipped_date", "store_id", "staff_id", "Estado Pedido", "Días de Envío", "Entrega Tardía"})
+				in
+				  #"orders expandido"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,242 @@
+table _Medidas
+	lineageTag: 5cbaabee-9a8b-4493-b6a7-f88d0cbd7495
+
+	measure Ingresos =
+			
+			CALCULATE(SUM(Ventas[Ingreso Línea]), Ventas[Estado Pedido] = "Completado")
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 652c0ad2-d105-461c-aec4-89ce47ca34c4
+
+	measure 'Ingresos Brutos' =
+			
+			CALCULATE(SUM(Ventas[Monto Bruto]), Ventas[Estado Pedido] = "Completado")
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: afc2d7f5-ccea-49e1-baa2-728778250e4e
+
+	measure Pedidos =
+			
+			CALCULATE(DISTINCTCOUNT(Ventas[order_id]), Ventas[Estado Pedido] = "Completado")
+		formatString: #,0
+		lineageTag: 6e8633e4-a362-46d9-bac7-77e123ebd247
+
+	measure 'Unidades Vendidas' =
+			
+			CALCULATE(SUM(Ventas[quantity]), Ventas[Estado Pedido] = "Completado")
+		formatString: #,0
+		lineageTag: f596ed89-5232-4651-9888-6ddfdbcac7b0
+
+	measure 'Pedidos Totales' = DISTINCTCOUNT(Ventas[order_id])
+		formatString: #,0
+		lineageTag: 85d18c2b-945d-4cfb-8927-e25f89d0ac45
+
+	measure 'Ingresos Todos Los Estados' = SUM(Ventas[Ingreso Línea])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 2cb106e5-9801-45c5-88b6-5e650897185b
+
+	measure 'Ticket Promedio' = DIVIDE([Ingresos], [Pedidos])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 54b9d83c-813c-4486-9ae9-d179f1e01aca
+
+	measure 'Clientes Únicos' =
+			
+			CALCULATE(DISTINCTCOUNT(Ventas[customer_id]), Ventas[Estado Pedido] = "Completado")
+		formatString: #,0
+		lineageTag: e80b20ae-b755-4141-9966-79a57336337d
+
+	measure 'Monto Descontado' = [Ingresos Brutos] - [Ingresos]
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 4261497a-8a3d-4576-95f4-c2b3a14af42c
+
+	measure 'Descuento %' = DIVIDE([Monto Descontado], [Ingresos Brutos])
+		formatString: 0.0\ %;-0.0\ %;0.0\ %
+		lineageTag: 6b477b73-8893-47c4-89ed-fa6fc570d092
+
+	measure 'Ingresos Año Anterior' =
+			
+			CALCULATE([Ingresos], SAMEPERIODLASTYEAR(DimCalendario[Date]))
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: c3c936a4-f3f6-4309-892c-0fae83cc2f81
+
+	measure 'Variación % YoY' =
+			
+			DIVIDE([Ingresos] - [Ingresos Año Anterior], [Ingresos Año Anterior])
+		formatString: 0.0\ %;-0.0\ %;0.0\ %
+		lineageTag: 3beebe84-a5c0-48a5-9d14-154081594998
+
+	measure 'Ingresos Acumulados YTD' =
+			
+			TOTALYTD([Ingresos], DimCalendario[Date])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: c7d5af3b-5edd-4343-b0e7-f484bb46af95
+
+	measure '% del Total Tiendas' =
+			
+			DIVIDE([Ingresos], CALCULATE([Ingresos], ALLSELECTED(DimTienda)))
+		formatString: 0.0\ %;-0.0\ %;0.0\ %
+		lineageTag: 546ad957-7dc8-4dd0-a0f8-f5e13bfce241
+
+	measure '% del Total Categorías' =
+			
+			DIVIDE([Ingresos], CALCULATE([Ingresos], ALLSELECTED(DimProducto[category_name])))
+		formatString: 0.0\ %;-0.0\ %;0.0\ %
+		lineageTag: 5be7dd68-d79c-4036-a624-15fe5c228189
+
+	measure 'Ranking Vendedor' =
+			
+			RANKX(ALLSELECTED(DimVendedor[Nombre Completo]), [Ingresos])
+		formatString: #,0
+		lineageTag: b25d11d0-79f6-4d93-8dd3-d1aa82f46c80
+
+	measure '% Entregas Tardías' =
+			
+			DIVIDE(
+			    CALCULATE(
+			        DISTINCTCOUNT(Ventas[order_id]),
+			        Ventas[Entrega Tardía] = 1,
+			        Ventas[Estado Pedido] = "Completado"
+			    ),
+			    [Pedidos]
+			)
+		formatString: 0.0\ %;-0.0\ %;0.0\ %
+		lineageTag: 78df5282-5cf6-431e-89d2-65b6ce6ce4f6
+
+	measure 'Stock Total' = ```
+			SUM(Inventario[quantity]) 
+			```
+		formatString: #,0
+		lineageTag: bcda84f2-7887-49e6-8264-1b7a7229698c
+
+	/// Qué porcentaje de todos los pedidos se completó.
+	measure '% Pedidos Completados' = DIVIDE ( [Pedidos], [Pedidos Totales] )
+		formatString: 0.0\ %;-0.0\ %;0.0\ %
+		displayFolder: Pedidos y envíos
+		lineageTag: 49baaf64-ff9a-4926-833d-21107b18816b
+
+	/// Pedidos que siguen sin cerrarse (Pendiente o En proceso).
+	measure 'Pedidos Abiertos' = CALCULATE ( [Pedidos Totales], Ventas[Estado Pedido] IN { "Pendiente", "En proceso" } )
+		formatString: #,0
+		displayFolder: Pedidos y envíos
+		lineageTag: 88810b8c-6e93-4631-8e1a-62b3ce4d5c5c
+
+	/// Qué porcentaje de los pedidos fue rechazado.
+	measure '% Pedidos Rechazados' = DIVIDE ( CALCULATE ( [Pedidos Totales], Ventas[Estado Pedido] = "Rechazado" ), [Pedidos Totales] )
+		formatString: 0.0\ %;-0.0\ %;0.0\ %
+		displayFolder: Pedidos y envíos
+		lineageTag: 174eddd1-5bc3-4af3-8358-be38d827ecfd
+
+	/// Días promedio entre el pedido y el despacho (pedidos completados).
+	measure 'Días de Envío Prom' = CALCULATE ( AVERAGE ( Ventas[Días de Envío] ), Ventas[Estado Pedido] = "Completado" )
+		formatString: #,0.0
+		displayFolder: Pedidos y envíos
+		lineageTag: 15eb644b-e4a1-44bc-add8-33a7bf3b7bcc
+
+	/// Cuántas unidades lleva en promedio cada pedido.
+	measure 'Unidades por Pedido' = DIVIDE ( [Unidades Vendidas], [Pedidos] )
+		formatString: #,0.0
+		displayFolder: Pedidos y envíos
+		lineageTag: 904f295e-a004-4c49-be72-c9952871c50e
+
+	/// Cantidad de productos distintos que se vendieron.
+	measure 'Productos Vendidos' = CALCULATE ( DISTINCTCOUNT ( Ventas[product_id] ), Ventas[Estado Pedido] = "Completado" )
+		formatString: #,0
+		displayFolder: Productos
+		lineageTag: 7239a633-fd9a-4f4d-abd7-8804ff7aaee1
+
+	/// Cantidad de productos del catálogo.
+	measure 'Productos en Catálogo' = COUNTROWS ( DimProducto )
+		formatString: #,0
+		displayFolder: Productos
+		lineageTag: f409c7cb-fe25-4389-9cb5-5987748e81d9
+
+	/// Productos del catálogo que no se vendieron en el periodo.
+	measure 'Productos sin Venta' = [Productos en Catálogo] - [Productos Vendidos]
+		formatString: #,0
+		displayFolder: Productos
+		lineageTag: 7654b09c-c1a8-419a-8b90-4d0415c54ab3
+
+	/// Precio real cobrado por unidad, después de descuento.
+	measure 'Precio Promedio Unitario' = DIVIDE ( [Ingresos], [Unidades Vendidas] )
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Productos
+		lineageTag: bd62b74f-52e7-4439-9b5b-081a581d59ca
+
+	/// Precio de lista promedio del catálogo.
+	measure 'Precio Lista Promedio' = AVERAGE ( DimProducto[list_price] )
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Productos
+		lineageTag: c4b13cc4-87df-4a7f-8c17-ed6f171c0549
+
+	/// Vendedores que registraron al menos un pedido completado.
+	measure 'Vendedores Activos' = CALCULATE ( DISTINCTCOUNT ( Ventas[staff_id] ), Ventas[Estado Pedido] = "Completado" )
+		formatString: #,0
+		displayFolder: Vendedores y clientes
+		lineageTag: 05d87151-f735-4412-b5b6-154e03865e70
+
+	/// Ingreso promedio generado por cada vendedor activo.
+	measure 'Ingreso por Vendedor' = DIVIDE ( [Ingresos], [Vendedores Activos] )
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Vendedores y clientes
+		lineageTag: 3d06f0ad-ea95-4541-b8ab-54d9bf3eff48
+
+	/// Pedidos completados promedio por vendedor activo.
+	measure 'Pedidos por Vendedor' = DIVIDE ( [Pedidos], [Vendedores Activos] )
+		formatString: #,0
+		displayFolder: Vendedores y clientes
+		lineageTag: 99c20b87-e45d-483b-96f6-3a59b42c89cf
+
+	/// Ingreso promedio que deja cada cliente.
+	measure 'Ingreso por Cliente' = DIVIDE ( [Ingresos], [Clientes Únicos] )
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Vendedores y clientes
+		lineageTag: 4eff6613-9b3a-4988-a5cd-037ba66c032b
+
+	/// Valor del stock actual a precio de lista.
+	measure 'Valor Inventario' = SUMX ( Inventario, Inventario[quantity] * RELATED ( DimProducto[list_price] ) )
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Inventario
+		lineageTag: f894b08e-0b71-4834-87a0-ab6857d4d098
+
+	/// Combinaciones tienda-producto con stock en cero.
+	measure 'Productos sin Stock' = CALCULATE ( COUNTROWS ( Inventario ), Inventario[quantity] = 0 )
+		formatString: #,0
+		displayFolder: Inventario
+		lineageTag: 94b844b5-5a5d-41dc-acb7-bd36d1e825ad
+
+	/// Unidades vendidas en un mes típico (solo meses con venta).
+	measure 'Unidades Promedio Mes' = AVERAGEX ( VALUES ( DimCalendario[Año-Mes] ), [Unidades Vendidas] )
+		formatString: #,0
+		displayFolder: Inventario
+		lineageTag: 992ea684-f2e5-4ee3-b46f-05eb9ebf219e
+
+	/// Para cuántos meses de venta alcanza el stock actual.
+	measure 'Cobertura Meses' = DIVIDE ( [Stock Total], [Unidades Promedio Mes] )
+		formatString: #,0.0
+		displayFolder: Inventario
+		lineageTag: 006d4724-83cf-458c-a4da-965ce5d3f1ed
+
+	/// Unidades vendidas de combinaciones tienda-producto que hoy tienen stock en cero.
+	measure 'Unidades Vendidas Agotados' = IF ( NOT ISBLANK ( [Stock Total] ) && [Stock Total] = 0, [Unidades Vendidas] )
+		formatString: #,0
+		displayFolder: Inventario
+		lineageTag: 7c1e2a90-4b6d-4f3a-9e21-5d8b6f0a3c41
+
+	column x
+		dataType: string
+		lineageTag: 3a1a3932-8a99-47c0-9307-e81b973ac344
+		summarizeBy: none
+		sourceColumn: x
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Medidas = m
+		mode: import
+		source =
+				let
+				  Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [x = _t])
+				in
+				  Origen
+
+	annotation PBI_ResultType = Table
+

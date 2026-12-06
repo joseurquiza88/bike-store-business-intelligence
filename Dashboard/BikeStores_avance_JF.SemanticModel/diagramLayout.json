@@ -1,0 +1,126 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 419.24528457659062,
+            "y": 119.79042047737909
+          },
+          "nodeIndex": "DimCliente",
+          "nodeLineageTag": "270d5261-36d3-46cf-b9d1-222add4426b5",
+          "size": {
+            "height": 396.79059721773308,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 944.86130865624557,
+            "y": 694.5755375855839
+          },
+          "nodeIndex": "DimProducto",
+          "nodeLineageTag": "d1e68fe9-1a42-46ad-847b-26881ff82a96",
+          "size": {
+            "height": 286.09333147238908,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 694.42254097158934,
+            "y": 0
+          },
+          "nodeIndex": "DimTienda",
+          "nodeLineageTag": "09838201-3a42-4434-8413-a431b36e64bc",
+          "size": {
+            "height": 288.91199776686676,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 277.31061680483697,
+            "y": 612.50489784512627
+          },
+          "nodeIndex": "DimVendedor",
+          "nodeLineageTag": "2ad37212-382b-4982-8a39-1bcde6172613",
+          "size": {
+            "height": 304.45599888343338,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1141.0333899769935,
+            "y": 21.960582296358297
+          },
+          "nodeIndex": "Inventario",
+          "nodeLineageTag": "ae663faa-ae5e-41ed-95e3-7061a53e5562",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 681.7519501413592,
+            "y": 362.07767120523437
+          },
+          "nodeIndex": "Ventas",
+          "nodeLineageTag": "32cb5aaa-49e7-4ff0-aea2-eec8bd7166fb",
+          "size": {
+            "height": 563.97435604836289,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1304.6402283640966,
+            "y": 347.33147162304692
+          },
+          "nodeIndex": "DimCalendario",
+          "nodeLineageTag": "81797421-eceb-4f06-992f-f08472643642",
+          "size": {
+            "height": 273.28709729177433,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1788.359398640599,
+            "y": 305.47616047673529
+          },
+          "nodeIndex": "_Medidas",
+          "nodeLineageTag": "5cbaabee-9a8b-4493-b6a7-f88d0cbd7495",
+          "size": {
+            "height": 444,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Todas las tablas",
+      "zoomValue": 70.95554390096882,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas las tablas",
+  "defaultDiagram": "Todas las tablas"
+}

@@ -1,0 +1,111 @@
+table DimCliente
+	lineageTag: 270d5261-36d3-46cf-b9d1-222add4426b5
+
+	column customer_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 76d84e09-cef8-4132-9f5f-157f1d1bb166
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column first_name
+		dataType: string
+		lineageTag: b7d73526-6607-41f3-be83-6d869943ca26
+		summarizeBy: none
+		sourceColumn: first_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column last_name
+		dataType: string
+		lineageTag: b1be4b27-9ac2-4433-b7ed-437529cbf69c
+		summarizeBy: none
+		sourceColumn: last_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column phone
+		dataType: string
+		lineageTag: 4ceced79-bff1-4067-9764-d6407eb988b4
+		summarizeBy: none
+		sourceColumn: phone
+
+		annotation SummarizationSetBy = Automatic
+
+	column email
+		dataType: string
+		lineageTag: 2ceade79-e9c4-4e91-9c23-d8940297ef7d
+		summarizeBy: none
+		sourceColumn: email
+
+		annotation SummarizationSetBy = Automatic
+
+	column street
+		dataType: string
+		lineageTag: 8772c9f0-4127-4705-abcf-c9fa7c9bd427
+		summarizeBy: none
+		sourceColumn: street
+
+		annotation SummarizationSetBy = Automatic
+
+	column city
+		dataType: string
+		lineageTag: 1beaeb39-972b-4f1b-9608-0102abb8548b
+		dataCategory: City
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column state
+		dataType: string
+		lineageTag: 01e6cf5d-64f1-4113-a435-997bef2c67c7
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = Automatic
+
+	column zip_code
+		dataType: string
+		lineageTag: e5dc3336-bb0d-44c5-beb3-b81c3d6168d2
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: zip_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nombre Completo'
+		dataType: string
+		lineageTag: 4ee43311-fca1-48d8-8ccb-e5e0f6557d73
+		summarizeBy: none
+		sourceColumn: Nombre Completo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimCliente = m
+		mode: import
+		source =
+				let
+				  Origen = Csv.Document(File.Contents("D:\Josefina\Proyectos\Datascience\Power-BI\Curso_Blur_PowerBI\Proyecto final_V03\02_powerbi\customers.csv"), [Delimiter = ",", Columns = 9, QuoteStyle = QuoteStyle.None]),
+				  #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				  #"Tipo de columna cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos", {{"customer_id", Int64.Type}, {"first_name", type text}, {"last_name", type text}, {"phone", type text}, {"email", type text}, {"street", type text}, {"city", type text}, {"state", type text}, {"zip_code", Int64.Type}}, "es"),
+				  #"Valor reemplazado" = Table.ReplaceValue(#"Tipo de columna cambiado", "NULL", "No registrado", Replacer.ReplaceText, {"phone"}),
+				  #"Texto recortado" = Table.TransformColumns(#"Valor reemplazado", {{"street", each Text.Trim(_), type nullable text}}),
+				  #"Texto recortado 1" = Table.TransformColumns(#"Texto recortado", {{"first_name", each Text.Trim(_), type nullable text}}),
+				  #"Texto recortado 2" = Table.TransformColumns(#"Texto recortado 1", {{"last_name", each Text.Trim(_), type nullable text}}),
+				  #"Texto recortado 3" = Table.TransformColumns(#"Texto recortado 2", {{"city", each Text.Trim(_), type nullable text}}),
+				  #"Texto recortado 4" = Table.TransformColumns(#"Texto recortado 3", {{"state", each Text.Trim(_), type nullable text}}),
+				  #"Tipo de columna cambiado 1" = Table.TransformColumnTypes(#"Texto recortado 4", {{"zip_code", type text}}),
+				  #"Personalizado agregado" = Table.TransformColumnTypes(Table.AddColumn(#"Tipo de columna cambiado 1", "Nombre Completo", each [first_name] & " " & [last_name]), {{"Nombre Completo", type text}}),
+				  #"Duplicados quitados" = Table.Distinct(#"Personalizado agregado", {"customer_id"})
+				in
+				  #"Duplicados quitados"
+
+	annotation PBI_ResultType = Table
+

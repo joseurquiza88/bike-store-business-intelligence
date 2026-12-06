@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "BikeStores_avance_JF"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "b1a8bce3-90af-4a72-b3a8-133625633460"
+  }
+}

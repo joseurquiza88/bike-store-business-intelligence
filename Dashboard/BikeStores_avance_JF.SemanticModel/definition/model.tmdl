@@ -1,0 +1,28 @@
+model Model
+	culture: es-ES
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-ES
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["brands","categories","order_items","orders","products","DimCliente","DimVendedor","DimTienda","DimProducto","Inventario","Ventas","_Medidas"]
+
+annotation PBI_ProTooling = ["MCP-PBIModeling","DevMode"]
+
+ref table DimCliente
+ref table DimVendedor
+ref table DimTienda
+ref table DimProducto
+ref table Inventario
+ref table Ventas
+ref table DateTableTemplate_034ac5d0-0159-462b-8412-1d629b059205
+ref table LocalDateTable_ece53700-01e4-4b3f-b4cc-db53e65160ef
+ref table DimCalendario
+ref table _Medidas
+
+ref cultureInfo es-ES
+

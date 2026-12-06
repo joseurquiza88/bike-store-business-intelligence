@@ -1,0 +1,50 @@
+{
+  "name": "BikeStores",
+  "dataColors": [
+    "#0F094A",
+    "#E8833A",
+    "#7F9BBE",
+    "#3D5B82",
+    "#A9BCD3",
+    "#B3261E",
+    "#1E6B3A",
+    "#5A7AA3"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#1B1F24",
+  "tableAccent": "#0F094A",
+  "good": "#1E6B3A",
+  "bad": "#B3261E",
+  "neutral": "#E8833A",
+  "visualStyles": {
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F4F5F7"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    },
+    "*": {
+      "*": {
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#E1E4E8"
+              }
+            },
+            "radius": 8
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,69 @@
+expression brands =
+		let
+		  Origen = Csv.Document(File.Contents("D:\Josefina\Proyectos\Datascience\Power-BI\Curso_Blur_PowerBI\Proyecto final_V03\02_powerbi\brands.csv"), [Delimiter = ",", Columns = 2, QuoteStyle = QuoteStyle.None]),
+		  #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+		  #"Tipo de columna cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos", {{"brand_id", Int64.Type}, {"brand_name", type text}}, "es")
+		in
+		  #"Tipo de columna cambiado"
+	lineageTag: 96371c25-0dbf-412b-9904-ccab11b9d093
+
+	annotation PBI_ResultType = Table
+
+expression categories =
+		let
+		  Origen = Csv.Document(File.Contents("D:\Josefina\Proyectos\Datascience\Power-BI\Curso_Blur_PowerBI\Proyecto final_V03\02_powerbi\categories.csv"), [Delimiter = ",", Columns = 2, QuoteStyle = QuoteStyle.None]),
+		  #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+		  #"Tipo de columna cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos", {{"category_id", Int64.Type}, {"category_name", type text}}, "es")
+		in
+		  #"Tipo de columna cambiado"
+	lineageTag: 90750a3f-a083-4c5e-a88d-9ececfd72485
+
+	annotation PBI_ResultType = Table
+
+expression order_items =
+		let
+		  Origen = Csv.Document(File.Contents("D:\Josefina\Proyectos\Datascience\Power-BI\Curso_Blur_PowerBI\Proyecto final_V03\02_powerbi\order_items.csv"), [Delimiter = ",", Columns = 6, QuoteStyle = QuoteStyle.None]),
+		  #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+		  #"Tipo de columna cambiado con configuración regional" = Table.TransformColumnTypes(#"Encabezados promovidos", {{"list_price", type number}, {"discount", type number}, {"order_id", Int64.Type}, {"item_id", Int64.Type}, {"product_id", Int64.Type}, {"quantity", Int64.Type}}, "en-US"),
+		  #"Personalizado agregado" = Table.TransformColumnTypes(Table.AddColumn(#"Tipo de columna cambiado con configuración regional", "Ingreso Línea", each [quantity] * [list_price] * (1 - [discount])), {{"Ingreso Línea", type number}}),
+		  #"Personalizado agregado 1" = Table.TransformColumnTypes(Table.AddColumn(#"Personalizado agregado", "Monto Bruto", each [quantity] * [list_price]), {{"Monto Bruto", type number}}),
+		  #"Personalizado agregado 2" = Table.TransformColumnTypes(Table.AddColumn(#"Personalizado agregado 1", "Rango Descuento", each Number.ToText(Number.Round([discount] * 100, 0)) & " %"), {{"Rango Descuento", type text}}),
+		  #"Duplicados quitados" = Table.Distinct(#"Personalizado agregado 2", {"order_id", "item_id"})
+		in
+		  #"Duplicados quitados"
+	lineageTag: 83797886-8ac1-45b3-ac06-141b3172530d
+
+	annotation PBI_ResultType = Table
+
+expression orders =
+		let
+		  Origen = Csv.Document(File.Contents("D:\Josefina\Proyectos\Datascience\Power-BI\Curso_Blur_PowerBI\Proyecto final_V03\02_powerbi\orders.csv"), [Delimiter = ",", Columns = 8, QuoteStyle = QuoteStyle.None]),
+		  #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+		  #"Tipo de columna cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos", {{"order_id", Int64.Type}, {"customer_id", Int64.Type}, {"order_status", Int64.Type}, {"order_date", type date}, {"required_date", type date}, {"shipped_date", type text}, {"store_id", Int64.Type}, {"staff_id", Int64.Type}}, "es"),
+		  #"Tipo de columna cambiado 1" = Table.TransformColumnTypes(#"Tipo de columna cambiado", {{"shipped_date", type date}}),
+		  #"Columna condicional insertada" = Table.AddColumn(#"Tipo de columna cambiado 1", "Estado Pedido", each if [order_status] = 1 then "Pendiente" else if [order_status] = 2 then "En proceso" else if [order_status] = 3 then "Rechazado" else "Completado"),
+		  #"Tipo de columna cambiado 2" = Table.TransformColumnTypes(#"Columna condicional insertada", {{"Estado Pedido", type text}}),
+		  #"Personalizado agregado" = Table.TransformColumnTypes(Table.AddColumn(#"Tipo de columna cambiado 2", "Días de Envío", each Duration.Days([shipped_date] - [order_date])), {{"Días de Envío", Int64.Type}}),
+		  #"Personalizado agregado 1" = Table.AddColumn(#"Personalizado agregado", "Entrega Tardía", each if [shipped_date] = null then null else if [shipped_date] > [required_date] then 1 else 0),
+		  #"Tipo de columna cambiado 3" = Table.TransformColumnTypes(#"Personalizado agregado 1", {{"Entrega Tardía", Int64.Type}}),
+		  #"Duplicados quitados" = Table.Distinct(#"Tipo de columna cambiado 3", {"order_id"})
+		in
+		  #"Duplicados quitados"
+	lineageTag: b0bfcf2c-651f-4283-a393-ac0ce414c71a
+
+	annotation PBI_ResultType = Table
+
+expression products =
+		let
+		  Origen = Csv.Document(File.Contents("D:\Josefina\Proyectos\Datascience\Power-BI\Curso_Blur_PowerBI\Proyecto final_V03\02_powerbi\products.csv"), [Delimiter = ",", Columns = 6, QuoteStyle = QuoteStyle.None]),
+		  #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+		  #"Tipo de columna cambiado con configuración regional" = Table.TransformColumnTypes(#"Encabezados promovidos", {{"list_price", type number}, {"product_id", Int64.Type}, {"product_name", type text}, {"brand_id", Int64.Type}, {"category_id", Int64.Type}, {"model_year", Int64.Type}}, "en-US"),
+		  #"Tipo de columna cambiado" = Table.TransformColumnTypes(#"Tipo de columna cambiado con configuración regional", {{"model_year", type text}}),
+		  #"Texto recortado" = Table.TransformColumns(#"Tipo de columna cambiado", {{"product_name", each Text.Trim(_), type nullable text}}),
+		  #"Duplicados quitados" = Table.Distinct(#"Texto recortado", {"product_id"})
+		in
+		  #"Duplicados quitados"
+	lineageTag: 325a0c48-347e-4525-97ce-42ce5e45d109
+
+	annotation PBI_ResultType = Table
+

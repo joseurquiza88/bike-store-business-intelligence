@@ -1,0 +1,86 @@
+table DimTienda
+	lineageTag: 09838201-3a42-4434-8413-a431b36e64bc
+
+	column store_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: bf2b6349-91e9-49c2-8094-20ce2fbfb565
+		summarizeBy: none
+		sourceColumn: store_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_name
+		dataType: string
+		lineageTag: 66235311-3fb2-4f3f-b80f-1b2c37e04c0d
+		summarizeBy: none
+		sourceColumn: store_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column phone
+		dataType: string
+		lineageTag: ed6d8a36-3ebd-4ae3-aa93-d8124fc8c02a
+		summarizeBy: none
+		sourceColumn: phone
+
+		annotation SummarizationSetBy = Automatic
+
+	column email
+		dataType: string
+		lineageTag: cfc0e892-5499-4acb-948d-e05992784cd2
+		summarizeBy: none
+		sourceColumn: email
+
+		annotation SummarizationSetBy = Automatic
+
+	column street
+		dataType: string
+		lineageTag: 9d1f2c4d-29a3-4a5f-9ba9-eb6d1bb94b42
+		summarizeBy: none
+		sourceColumn: street
+
+		annotation SummarizationSetBy = Automatic
+
+	column city
+		dataType: string
+		lineageTag: a30b4e1d-2700-4736-8487-088ce7064330
+		dataCategory: City
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column state
+		dataType: string
+		lineageTag: 3f02cf01-9177-4baf-b7b0-acca7d6cefa0
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = Automatic
+
+	column zip_code
+		dataType: string
+		lineageTag: 6528a5b2-7dab-4ffd-a773-2a6de5c48db3
+		summarizeBy: none
+		sourceColumn: zip_code
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimTienda = m
+		mode: import
+		source =
+				let
+				  Origen = Csv.Document(File.Contents("D:\Josefina\Proyectos\Datascience\Power-BI\Curso_Blur_PowerBI\Proyecto final_V03\02_powerbi\stores.csv"), [Delimiter = ",", Columns = 8, QuoteStyle = QuoteStyle.None]),
+				  #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				  #"Tipo de columna cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos", {{"store_id", Int64.Type}, {"store_name", type text}, {"phone", type text}, {"email", type text}, {"street", type text}, {"city", type text}, {"state", type text}, {"zip_code", Int64.Type}}, "es"),
+				  #"Tipo de columna cambiado 1" = Table.TransformColumnTypes(#"Tipo de columna cambiado", {{"zip_code", type text}})
+				in
+				  #"Tipo de columna cambiado 1"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,95 @@
+table DimProducto
+	lineageTag: d1e68fe9-1a42-46ad-847b-26881ff82a96
+
+	column product_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 570b4b1d-a7b5-4fef-97cf-e50fd5b4189f
+		summarizeBy: none
+		sourceColumn: product_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_name
+		dataType: string
+		lineageTag: ac6c3ebf-eca9-4fa5-a260-bc52f5891e44
+		summarizeBy: none
+		sourceColumn: product_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column brand_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c405d487-e488-4d29-87db-2179441840a0
+		summarizeBy: sum
+		sourceColumn: brand_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column category_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a0c90ca9-b4dd-4123-b52e-d0670c204e38
+		summarizeBy: sum
+		sourceColumn: category_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column model_year
+		dataType: string
+		lineageTag: 5f926615-c43d-4160-a6d6-6e47e36c620d
+		summarizeBy: none
+		sourceColumn: model_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column list_price
+		dataType: double
+		lineageTag: a9fe45c8-4d3d-4d59-b0fa-bf29c38df9b0
+		summarizeBy: sum
+		sourceColumn: list_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column brand_name
+		dataType: string
+		lineageTag: c3f9f7dc-16c7-443b-9d10-0ce4ec7c1dff
+		summarizeBy: none
+		sourceColumn: brand_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column category_name
+		dataType: string
+		lineageTag: 17359512-2a7f-44b4-b12c-43f835c0ee4b
+		summarizeBy: none
+		sourceColumn: category_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimProducto = m
+		mode: import
+		source =
+				let
+				  Origen = products,
+				  #"Consultas combinadas" = Table.NestedJoin(Origen, {"brand_id"}, brands, {"brand_id"}, "brands", JoinKind.LeftOuter),
+				  #"brands expandido" = Table.ExpandTableColumn(#"Consultas combinadas", "brands", {"brand_name"}, {"brand_name"}),
+				  #"Consultas combinadas 1" = Table.NestedJoin(#"brands expandido", {"category_id"}, categories, {"category_id"}, "categories", JoinKind.LeftOuter),
+				  #"categories expandido" = Table.ExpandTableColumn(#"Consultas combinadas 1", "categories", {"category_name"}, {"category_name"})
+				in
+				  #"categories expandido"
+
+	annotation PBI_ResultType = Table
+

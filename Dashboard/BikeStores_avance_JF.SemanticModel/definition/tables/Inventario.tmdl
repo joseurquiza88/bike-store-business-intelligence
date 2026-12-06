@@ -1,0 +1,49 @@
+table Inventario
+	lineageTag: ae663faa-ae5e-41ed-95e3-7061a53e5562
+
+	column store_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ff624266-3513-4117-9f03-e187ece76a76
+		summarizeBy: none
+		sourceColumn: store_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0eb3a353-8ec8-428d-866a-8d910f0a06df
+		summarizeBy: none
+		sourceColumn: product_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: d11ba53b-bd76-4279-9306-7ea774dfa893
+		summarizeBy: sum
+		sourceColumn: quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Inventario = m
+		mode: import
+		source =
+				let
+				  Origen = Csv.Document(File.Contents("D:\Josefina\Proyectos\Datascience\Power-BI\Curso_Blur_PowerBI\Proyecto final_V03\02_powerbi\stocks.csv"), [Delimiter = ",", Columns = 3, QuoteStyle = QuoteStyle.None]),
+				  #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				  #"Tipo de columna cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos", {{"store_id", Int64.Type}, {"product_id", Int64.Type}, {"quantity", Int64.Type}}, "es"),
+				  #"Duplicados quitados" = Table.Distinct(#"Tipo de columna cambiado", {"store_id", "product_id"})
+				in
+				  #"Duplicados quitados"
+
+	annotation PBI_ResultType = Table
+

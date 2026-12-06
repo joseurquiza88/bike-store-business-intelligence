@@ -1,0 +1,89 @@
+table DimCalendario
+	lineageTag: 81797421-eceb-4f06-992f-f08472643642
+	dataCategory: Time
+
+	column Date
+		isKey
+		formatString: General Date
+		lineageTag: da18b38a-3c1d-46ed-9d7c-9c447fa3fb22
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Año
+		formatString: 0
+		lineageTag: cb934395-5a83-4117-b10a-3ac976f3037b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Año]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mes Núm'
+		formatString: 0
+		lineageTag: a2133ea1-e8c2-41e1-a335-000ca7cfed44
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Mes Núm]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mes
+		lineageTag: 52cf85e2-bb6d-48e2-855b-956a2b7f48c5
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Mes]
+		sortByColumn: 'Mes Núm'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Trimestre
+		lineageTag: ac5bd347-ed7c-4437-84c7-06043c1b6dd5
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Trimestre]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Año-Mes
+		lineageTag: dc3d5eea-d3f4-4a7b-8fd1-0a9a39c55215
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Año-Mes]
+		sortByColumn: AñoMes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Periodo Completo'
+		lineageTag: 4dba4779-548e-44d8-ab04-e6481420b0f1
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Periodo Completo]
+
+		annotation SummarizationSetBy = Automatic
+
+	column AñoMes = YEAR(DimCalendario[Date]) * 100 + MONTH(DimCalendario[Date])
+		formatString: 0
+		lineageTag: e91397d1-7735-4b76-968d-5a32d4cf37c5
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimCalendario = calculated
+		mode: import
+		source =
+				
+				ADDCOLUMNS(
+				    CALENDAR(DATE(2016,1,1), DATE(2018,12,31)),
+				    "Año", YEAR([Date]),
+				    "Mes Núm", MONTH([Date]),
+				    "Mes", FORMAT([Date], "mmm"),
+				    "Trimestre", "T" & QUARTER([Date]),
+				    "Año-Mes", FORMAT([Date], "yyyy-mm"),
+				    "Periodo Completo", IF([Date] <= DATE(2018,3,31), "Sí", "No")
+				)
+
+	annotation PBI_Id = be3bf4b83528449cb04ee63f148ca9bd
+
