@@ -90,7 +90,7 @@ El desarrollo del proyecto comprendió distintas etapas, desde la exploración d
 ## 6. Dashboard desarrollado: 
 
 Se desarrolló un dashboard interactivo en Power BI compuesto por seis páginas, cada una orientada a una dimensión específica del desempeño comercial y operativo.
-[Ver dashboard de Power BI](Dashboard/Bike_Store.pbix)
+[Ver dashboard de Power BI](Dashboard)
 
 ## 7. Principales hallazgos
 
